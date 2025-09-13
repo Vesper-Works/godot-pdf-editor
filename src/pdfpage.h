@@ -15,6 +15,7 @@ protected:
 	static void _bind_methods();
 
 public:
+	PDFPage();
 	PDFPage(PoDoFo::PdfPage* page);
 	~PDFPage();
 

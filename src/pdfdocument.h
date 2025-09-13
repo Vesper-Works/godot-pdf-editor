@@ -10,7 +10,7 @@ class PDFDocument : public Control {
 	GDCLASS(PDFDocument, Control)
 
 private:
-    PdfMemDocument* mem_document;
+    PoDoFo::PdfMemDocument* mem_document;
 protected:
 	static void _bind_methods();
 

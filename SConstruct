@@ -13,10 +13,19 @@ env = SConscript("godot-cpp/SConstruct")
 # - LINKFLAGS are for linking flags
 
 # tweak this if you want to use different folders, or more folders, to store your source code in.
-env.Append(CPPPATH=["src/", "include/"])
-env.Append(LIBPATH=["libs/"])
-env.Append(LIBS=["libs/*"])
+env.Append(CPPPATH=["src/"])
+env.Append(CCFLAGS=['-fexceptions'])
 sources = Glob("src/*.cpp")
+
+podofo_includes = os.environ.get("NIX_PODOFO_INCLUDE", "")
+podofo_libs = os.environ.get("NIX_PODOFO_LIB", "")
+
+if podofo_includes and podofo_libs:
+    print(podofo_includes)
+    print(podofo_libs)
+    env.Append(CPPPATH=[podofo_includes])
+    env.Append(LIBPATH=[podofo_libs])
+    env.Append(LIBS=["podofo"])
 
 if env["platform"] == "macos":
     library = env.SharedLibrary(
@@ -37,29 +46,13 @@ elif env["platform"] == "ios":
             source=sources,
         )
 else:
+    print("target is: pdf-editor/bin/libgdexample{}{}".format(env["suffix"], env["SHLIBSUFFIX"]))
     library = env.SharedLibrary(
-        "pdf-editor/bin/libgdexample{}{}".format(env["suffix"], env["SHLIBSUFFIX"]),
+        target="pdf-editor/bin/libgdexample{}{}".format(env["suffix"], env["SHLIBSUFFIX"]),
         source=sources,
     )
 
-# Ensure the DLLs are copied to the target directory 
-if env["platform"] == "windows":
-    dlls = [
-        "libs/podofo.dll",
-        "libs/brotlicommon.dll",
-        "libs/brotlidec.dll",
-        "libs/bz2.dll",
-        "libs/fontconfig-1.dll",
-        "libs/freetype.dll",
-        "libs/iconv-2.dll",
-        "libs/jpeg62.dll",
-        "libs/libcrypto-3-x64.dll",
-        "libs/libexpat.dll",
-        "libs/liblzma.dll",
-        "libs/libpng16.dll",
-        "libs/libxml2.dll",
-        "libs/tiff.dll",
-        "libs/zlib1.dll"
-    ]
-    env.Install("pdf-editor/bin", dlls)
+# Ensure the DLLs are copied to the target directory
+# if env["platform"] == "windows":
+
 Default(library)

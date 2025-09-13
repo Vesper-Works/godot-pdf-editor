@@ -24,11 +24,8 @@ void PDFDocument::load(String path_gd)
 	try {	
 		int pages = mem_document->GetPages().GetCount();
 
-        for (const PdfPage* page : mem_document->GetPages()) {
-            
-        }
 
-		//Give all details of pdf
+		//Give all details of pdfA
 		godot::print_line("PDF loaded. Pages: " + String::num(pages));
 	
 		

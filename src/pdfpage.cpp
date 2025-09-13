@@ -6,8 +6,13 @@ using namespace godot;
 void PDFPage::_bind_methods() {
 }
 
-PDFPage::PDFPage(PoDoFo::PdfPage* page) {
-	// Initialize any variables here.
+godot::PDFPage::PDFPage()
+{
+}
+
+PDFPage::PDFPage(PoDoFo::PdfPage *page)
+{
+    // Initialize any variables here.
 }
 
 PDFPage::~PDFPage() {

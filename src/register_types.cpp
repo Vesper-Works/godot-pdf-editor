@@ -83,7 +83,7 @@ public:
 			//
 			// You have to pass only one argument, i.e. the page size of the page to create.
 			// There are predefined enums for some common page sizes.
-			auto &page = document.GetPages().CreatePage(PdfPageSize::A4);
+			auto& page = document.GetPages().CreatePage(PdfPageSize::A4);
 
 			// Set the page as drawing target for the PdfPainter.
 			// Before the painter can draw, a page has to be set first.
@@ -94,7 +94,7 @@ public:
 			// PDF file. If Arial is not available, a default font will be used.
 			//
 			// The created PdfFont will be deleted by the PdfDocument.
-			font = document.GetFonts().SearchFont("Arial");
+			 font = document.GetFonts().SearchFont("Arial");
 
 			// If the PdfFont object cannot be allocated return an error.
 			if (font == nullptr)

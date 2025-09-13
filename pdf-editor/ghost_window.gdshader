@@ -19,7 +19,7 @@ void fragment() {
 	float vertical = floor((SCREEN_UV.y/SCREEN_PIXEL_SIZE.y /  scale_factor) + move_factor.y);
 	float checker = horizontal + vertical;
 	checker = fract(checker*0.5);
-	
+
 	COLOR = vec4(checker * 1.5);
 	COLOR *= modulate;
 }
